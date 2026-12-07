@@ -1,0 +1,683 @@
+// ---------------- 登入 ----------------
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  padding: 3rem clamp(1rem, 6vw, 6rem);
+  background:
+    radial-gradient(circle at 15% 20%, rgba($accent, 0.18), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba($primary, 0.18), transparent 45%),
+    $body-bg;
+}
+.login-intro {
+  max-width: 520px;
+  h1 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin: 1rem 0 0.75rem;
+  }
+  p {
+    color: #475569;
+    font-size: 1.05rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 1.25rem 0;
+    li {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .bi {
+      color: $primary;
+    }
+  }
+  small {
+    color: $secondary;
+  }
+}
+.login-card {
+  @extend %card;
+  width: 100%;
+  max-width: 400px;
+  justify-self: center;
+  padding: 2rem;
+  h2 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+}
+@media (max-width: 860px) {
+  .login-page {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 2rem 1rem;
+  }
+  .login-intro ul {
+    display: none;
+  }
+}
+
+// ---------------- 首頁 ----------------
+.welcome {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.15rem;
+  }
+}
+.alert-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
+}
+.alert-card {
+  border: 1px solid $border-color;
+  border-radius: $border-radius-lg;
+  padding: 0.85rem 1rem;
+  background: #fff;
+}
+.alert-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  h3 {
+    font-size: 1rem;
+    margin: 0;
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    .bi {
+      color: $primary;
+    }
+  }
+}
+.alert-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-top: 1px dashed $border-color;
+  }
+}
+.date-msg {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+// ---------------- 工時填報 ----------------
+.week-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.week-range {
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.timesheet {
+  .day-col {
+    width: 70px;
+    text-align: center;
+    &.weekend {
+      background: #f8fafc;
+    }
+    &.today {
+      color: $primary;
+      box-shadow: inset 0 -3px 0 $primary;
+    }
+    small {
+      font-weight: 400;
+      color: $secondary;
+    }
+  }
+  .hour-input {
+    width: 62px;
+    margin: 0 auto;
+    text-align: center;
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+    -moz-appearance: textfield;
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+    }
+  }
+  tfoot th {
+    background: #f8fafc;
+    border-top: 2px solid $border-color;
+  }
+  .day-total {
+    &.full {
+      color: $success;
+    }
+    &.short {
+      color: $warning;
+      background: #fffbeb;
+    }
+    &.over {
+      color: $danger;
+      background: #fef2f2;
+    }
+  }
+}
+.legend {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  vertical-align: middle;
+  &.full {
+    background: $success;
+  }
+  &.short {
+    background: $warning;
+  }
+  &.over {
+    background: $danger;
+  }
+}
+
+// ---------------- 工時審核 ----------------
+.review-detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.75rem;
+}
+.review-day {
+  background: #fff;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  padding: 0.5rem 0.75rem;
+}
+.review-day-head {
+  display: flex;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  margin-bottom: 0.25rem;
+}
+.review-row {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  padding: 0.15rem 0;
+  min-width: 0;
+  .hours {
+    flex: 0 0 2.25rem;
+    font-weight: 700;
+    color: $primary;
+  }
+}
+
+// ---------------- 圖表 ----------------
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.chart-card {
+  @extend %card;
+  padding: 1rem;
+  min-width: 0;
+  &.wide {
+    grid-column: 1 / -1;
+  }
+  .title-bar {
+    margin-top: 0;
+  }
+}
+@media (max-width: 992px) {
+  .chart-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ---------------- 專案頁 ----------------
+.project-header {
+  @extend %card;
+  display: grid;
+  grid-template-columns: 1fr minmax(240px, 340px);
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  border-left: 5px solid $primary;
+  h2 {
+    font-size: 1.25rem;
+    margin: 0.1rem 0 0.4rem;
+  }
+}
+.project-code {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: $primary;
+  letter-spacing: 0.04em;
+}
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+  font-size: 0.875rem;
+  color: #475569;
+  .bi {
+    margin-right: 0.3rem;
+    color: $secondary;
+  }
+}
+@media (max-width: 768px) {
+  .project-header {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wbs-table {
+  tr.depth-0 td {
+    background: #f8fafc;
+  }
+  tr.overdue td {
+    background: #fef2f2;
+  }
+  tr.dirty td {
+    background: #fffbeb;
+  }
+}
+.wbs-name {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.wbs-toggle {
+  display: inline-flex;
+  width: 18px;
+  justify-content: center;
+  color: $secondary;
+  font-size: 0.8rem;
+}
+.wbs-id {
+  font-variant-numeric: tabular-nums;
+  color: $secondary;
+  font-size: 0.8125rem;
+  min-width: 2rem;
+}
+@media (max-width: 768px) {
+  .wbs-table {
+    thead {
+      display: none;
+    }
+    tr,
+    td {
+      display: block;
+    }
+    tr {
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid $border-color;
+    }
+    td {
+      border: 0;
+      padding: 0.15rem 0;
+      text-align: left !important;
+      &[data-label]:not([data-label="工作項目"])::before {
+        content: attr(data-label) "：";
+        color: $secondary;
+        font-size: 0.75rem;
+      }
+    }
+    .wbs-name {
+      padding-left: 0 !important;
+    }
+  }
+}
+
+.allocation {
+  position: relative;
+  display: inline-block;
+  min-width: 90px;
+  height: 22px;
+  border-radius: 6px;
+  background: $light;
+  overflow: hidden;
+  text-align: center;
+  .allocation-bar {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: rgba($primary, 0.2);
+  }
+  span {
+    position: relative;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 22px;
+  }
+}
+
+// 風險
+.risk-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (max-width: 768px) {
+  .risk-layout {
+    grid-template-columns: 1fr;
+  }
+}
+.risk-matrix {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: 1fr auto;
+  gap: 0.35rem;
+  max-width: 300px;
+}
+.risk-matrix-y {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.75rem;
+  color: $secondary;
+  text-align: center;
+}
+.risk-matrix-x {
+  grid-column: 2;
+  font-size: 0.75rem;
+  color: $secondary;
+  text-align: center;
+}
+.risk-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.risk-cell {
+  aspect-ratio: 1;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--tone) 22%, white);
+  color: #0f172a;
+  font-weight: 800;
+  &:not(:disabled):hover {
+    border-color: var(--tone);
+  }
+  &:disabled {
+    opacity: 1;
+    cursor: default;
+  }
+  &.selected {
+    border-color: $dark;
+  }
+}
+.risk-list {
+  display: grid;
+  gap: 0.6rem;
+}
+.risk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  background: #fff;
+  &.closed {
+    opacity: 0.6;
+  }
+}
+.risk-score {
+  flex: 0 0 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--tone);
+  color: #fff;
+  font-weight: 800;
+}
+
+// 甘特圖
+.gantt-wrap {
+  @extend %card;
+  overflow: hidden;
+  padding: 0.25rem;
+  font-size: 0.8125rem;
+}
+.gantt-tooltip {
+  background: #fff;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  padding: 0.5rem 0.75rem;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
+  font-size: 0.8125rem;
+}
+
+// 里程碑時間軸
+.milestone-line {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 0.5rem;
+  li {
+    position: relative;
+    display: flex;
+    gap: 0.75rem;
+    padding: 0 0 1rem 1.25rem;
+    border-left: 2px solid $border-color;
+    &:last-child {
+      border-left-color: transparent;
+    }
+  }
+  .dot {
+    position: absolute;
+    left: -8px;
+    top: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #cbd5e1;
+  }
+  li.done .dot {
+    background: $success;
+    border-color: $success;
+  }
+  li.late .dot {
+    border-color: $danger;
+  }
+  li.late strong {
+    color: $danger;
+  }
+}
+
+// ---------------- 作品集 ----------------
+.components-page .lead {
+  font-size: 1rem;
+  color: #475569;
+}
+.demo-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  a {
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid $border-color;
+    font-size: 0.8125rem;
+    color: #334155;
+    &:hover {
+      color: $primary;
+      border-color: $primary;
+    }
+  }
+}
+.demo-block {
+  @extend %card;
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  scroll-margin-top: calc(#{$header-h} + 1rem);
+}
+.demo-live {
+  padding: 1rem;
+  border: 1px dashed #cbd5e1;
+  border-radius: $border-radius;
+  background: #fbfcfc;
+}
+.demo-code {
+  margin: 0.75rem 0 0;
+  padding: 1rem;
+  border-radius: $border-radius;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+.about-hero {
+  @extend %card;
+  padding: 1.75rem;
+  background:
+    radial-gradient(circle at 100% 0%, rgba($accent, 0.18), transparent 45%),
+    linear-gradient(135deg, rgba($primary, 0.06), transparent 60%),
+    #fff;
+  h2 {
+    font-size: 1.6rem;
+  }
+  p {
+    max-width: 760px;
+    color: #334155;
+    font-size: 1rem;
+  }
+}
+.highlight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.highlight {
+  @extend %card;
+  padding: 1.1rem 1.25rem;
+  > .bi {
+    font-size: 1.5rem;
+    color: $primary;
+  }
+  h3 {
+    font-size: 1rem;
+    margin: 0.5rem 0 0.35rem;
+  }
+  p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #475569;
+  }
+}
+.layer-stack {
+  display: grid;
+  gap: 0.5rem;
+}
+.layer {
+  @extend %card;
+  display: grid;
+  grid-template-columns: minmax(200px, 280px) 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid $primary;
+  &:nth-child(2n) {
+    border-left-color: $accent;
+  }
+}
+.layer-name {
+  font-weight: 700;
+  code {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: $secondary;
+  }
+}
+.layer-desc {
+  font-size: 0.875rem;
+  color: #475569;
+}
+@media (max-width: 768px) {
+  .layer {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  span {
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid $border-color;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+}
+.try-list {
+  @extend %card;
+  padding: 1rem 1rem 1rem 2.5rem;
+  li {
+    padding: 0.3rem 0;
+  }
+}
+.disclaimer {
+  margin-top: 1.5rem;
+  font-size: 0.8125rem;
+  color: $secondary;
+}
+
+.gantt-list-head,
+.gantt-list-row {
+  display: grid;
+  grid-template-columns: 260px 110px;
+  align-items: center;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.8125rem;
+  > div {
+    padding: 0 0.6rem;
+  }
+}
+.gantt-list-head {
+  font-weight: 700;
+  color: #475569;
+  background: #f8fafc;
+  border-bottom: 1px solid $border-color;
+}
+.gantt-list-row.phase {
+  font-weight: 700;
+  background: #f8fafc;
+}
+.gantt-list-name {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.gantt-indent {
+  display: inline-block;
+  width: 14px;
+}
+.gantt-list-date {
+  color: $secondary;
+  font-variant-numeric: tabular-nums;
+}

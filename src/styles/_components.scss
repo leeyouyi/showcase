@@ -1,0 +1,581 @@
+// ---------------- 卡片容器 ----------------
+%card {
+  background: $card-bg;
+  border: 1px solid $border-color;
+  border-radius: $border-radius-lg;
+  box-shadow: $card-shadow;
+}
+
+// ---------------- TitleBar ----------------
+.title-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0.75rem;
+  &:first-child {
+    margin-top: 0;
+  }
+}
+.title-bar-text {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  .bi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba($primary, 0.1);
+    color: $primary;
+    font-size: 0.95rem;
+  }
+}
+.title-bar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+// ---------------- GridForm ----------------
+.grid-form {
+  @extend %card;
+  display: grid;
+  overflow: hidden;
+  > div {
+    border-bottom: 1px solid $border-color;
+  }
+}
+.grid-form-title {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0.6rem 0.9rem;
+  background: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-align: right;
+}
+.grid-form-input {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.5rem 0.75rem;
+  min-width: 0;
+}
+@media (max-width: 768px) {
+  .grid-form-title {
+    justify-content: flex-start;
+    text-align: left;
+    padding: 0.5rem 0.75rem 0.15rem;
+    background: none;
+    border-bottom: 0 !important;
+  }
+}
+.date-range {
+  > div,
+  > input {
+    flex: 1;
+  }
+}
+
+// ---------------- GridTable / DataGrid ----------------
+.grid-table {
+  @extend %card;
+  padding: 0.25rem;
+  margin-bottom: 1rem;
+}
+.data-grid {
+  background: #fff;
+  border-radius: $border-radius-lg;
+}
+.grid-tabs-body > .data-grid,
+.grid-tabs-body > div > .data-grid {
+  border: 1px solid $border-color;
+}
+.data-grid-scroll {
+  overflow-x: auto;
+  border-radius: $border-radius-lg;
+}
+.data-grid .table,
+.wbs-table,
+.timesheet {
+  margin: 0;
+  thead th {
+    background: #f8fafc;
+    color: #475569;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    white-space: nowrap;
+    border-bottom: 1px solid $border-color;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    &.sortable {
+      cursor: pointer;
+      user-select: none;
+      &:hover {
+        color: $primary;
+      }
+    }
+  }
+  td {
+    border-color: #f1f5f9;
+  }
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+}
+.sort-icon {
+  font-size: 0.75rem;
+  opacity: 0.5;
+  th[aria-sort] & {
+    opacity: 1;
+    color: $primary;
+  }
+}
+tr.clickable {
+  cursor: pointer;
+}
+tr.detail-row > td {
+  background: #f8fafc;
+  padding: 0.75rem 1rem 0.75rem 3rem;
+}
+.grid-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-top: 1px solid $border-color;
+  font-size: 0.8125rem;
+  color: $secondary;
+  .form-select {
+    display: inline-block;
+    width: auto;
+    margin: 0 0.35rem;
+    padding-top: 0.15rem;
+    padding-bottom: 0.15rem;
+  }
+  .btn-light {
+    background: transparent;
+    border-color: transparent;
+    &:hover:not(:disabled) {
+      background: $light;
+    }
+  }
+}
+.grid-pager-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+// 手機版：表格改成卡片
+@media (max-width: 768px) {
+  .data-grid .table:not(.timesheet) {
+    thead {
+      display: none;
+    }
+    tbody,
+    tr,
+    td {
+      display: block;
+      width: 100%;
+    }
+    tbody tr {
+      padding: 0.6rem 0.75rem;
+      border-bottom: 1px solid $border-color;
+      &.detail-row > td {
+        padding: 0.5rem;
+      }
+    }
+    td {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      padding: 0.25rem 0;
+      border: 0;
+      text-align: left !important;
+      &::before {
+        content: attr(data-label);
+        flex: 0 0 5.5rem;
+        color: $secondary;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+      &[data-label=""]::before {
+        display: none;
+      }
+      &.hide-mobile {
+        display: none;
+      }
+    }
+    tr.empty-row td::before {
+      display: none;
+    }
+  }
+  .grid-pager {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+// ---------------- GridTabs ----------------
+.grid-tabs {
+  @extend %card;
+  margin-bottom: 1rem;
+}
+.grid-tabs-nav {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.5rem 0.5rem 0;
+  border-bottom: 1px solid $border-color;
+  overflow-x: auto;
+}
+.grid-tabs-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: $secondary;
+  font-weight: 600;
+  white-space: nowrap;
+  &:hover {
+    color: $primary;
+  }
+  &.active {
+    color: $primary;
+    border-bottom-color: $primary;
+  }
+  .badge {
+    background: $light;
+    color: $secondary;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    padding: 0.25em 0.6em;
+  }
+  &.active .badge {
+    background: $primary;
+    color: #fff;
+  }
+}
+.grid-tabs-body {
+  padding: 1rem;
+  > .title-bar:first-child {
+    margin-top: 0;
+  }
+}
+@media (max-width: 576px) {
+  .grid-tabs-body {
+    padding: 0.75rem 0.5rem;
+  }
+}
+
+// ---------------- 按鈕區 ----------------
+.btn-area {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.sticky-actions {
+  position: sticky;
+  bottom: 0.75rem;
+  z-index: 10;
+  width: fit-content;
+  margin: 1rem auto;
+  padding: 0.6rem 0.75rem;
+  background: #fff;
+  border: 1px solid $border-color;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+}
+
+// ---------------- 進度條 ----------------
+.progress-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 120px;
+  .progress {
+    position: relative;
+    flex: 1;
+    height: 8px;
+    overflow: visible;
+    background: #e2e8f0;
+    border-radius: 999px;
+  }
+  .progress-bar {
+    border-radius: 999px;
+    background: $primary;
+  }
+  &.sm .progress {
+    height: 6px;
+  }
+  .progress-plan {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 2px;
+    margin-left: -1px;
+    background: $dark;
+    opacity: 0.55;
+    border-radius: 2px;
+  }
+  .progress-text {
+    min-width: 2.6rem;
+    text-align: right;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    color: #475569;
+  }
+}
+.progress-edit {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  .form-range {
+    flex: 1;
+  }
+  .form-control {
+    width: 4.25rem;
+  }
+}
+
+// ---------------- 數據卡 ----------------
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+.stat-card {
+  @extend %card;
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  padding: 0.9rem 1rem;
+  min-width: 0;
+}
+.stat-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+.stat-card-label {
+  font-size: 0.8125rem;
+  color: $secondary;
+}
+.stat-card-value {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stat-card-sub {
+  font-size: 0.75rem;
+  color: $secondary;
+}
+$tones: (
+  primary: $primary,
+  success: $success,
+  info: $info,
+  warning: $warning,
+  danger: $danger,
+  secondary: $secondary,
+  light: #94a3b8,
+);
+@each $name, $c in $tones {
+  .stat-card.tone-#{$name} .stat-card-icon {
+    background: rgba($c, 0.12);
+    color: $c;
+  }
+  .state-badge.tone-#{$name} {
+    background: rgba($c, 0.12);
+    color: darken($c, 8%);
+  }
+  .risk-score.tone-#{$name},
+  .risk-cell.tone-#{$name} {
+    --tone: #{$c};
+  }
+}
+
+// ---------------- 狀態標籤 ----------------
+.state-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.kind-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #334155;
+  white-space: nowrap;
+  .bi {
+    color: $primary;
+  }
+}
+
+// ---------------- 空狀態 ----------------
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: $secondary;
+  .bi {
+    font-size: 2.5rem;
+    color: #cbd5e1;
+  }
+  p {
+    margin: 0.5rem 0 1rem;
+  }
+}
+
+// ---------------- 對話框 ----------------
+.modal-content {
+  border: 0;
+  border-radius: $border-radius-lg;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.25);
+}
+.modal-header {
+  border-bottom-color: $border-color;
+  .modal-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+  }
+  &.dialog-success .modal-title {
+    color: $success;
+  }
+  &.dialog-danger .modal-title {
+    color: $danger;
+  }
+  &.dialog-warning .modal-title {
+    color: $warning;
+  }
+  &.dialog-primary .modal-title {
+    color: $primary;
+  }
+}
+.modal-footer {
+  border-top: 0;
+  padding-top: 0;
+}
+.dialog-message {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.modal-backdrop.show {
+  opacity: 0.4;
+}
+
+// ---------------- Loading ----------------
+.app-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 18vh;
+  pointer-events: none;
+}
+.app-loading-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+  font-size: 0.875rem;
+  animation: loading-in 0.2s 0.15s both;
+  .spinner-border {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-width: 0.18em;
+  }
+}
+@keyframes loading-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// ---------------- 表單微調 ----------------
+.form-control,
+.form-select {
+  border-color: #cbd5e1;
+}
+.form-control:disabled,
+.form-select:disabled {
+  background-color: #f8fafc;
+}
+.btn {
+  border-radius: $border-radius;
+}
+.filter-pills,
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.filter-pills .btn {
+  border-radius: 999px;
+  padding-left: 0.9rem;
+  padding-right: 0.9rem;
+}
+
+@media (max-width: 576px) {
+  .stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .stat-card {
+    padding: 0.7rem;
+    gap: 0.6rem;
+  }
+  .stat-card-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+  }
+  .stat-card-value {
+    font-size: 1.1rem;
+  }
+}
